@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dạy Học Nam Phương - Luyện Thi Toán, Anh, KHTN</title>
+    <!-- Tích hợp MathJax để kết xuất mã LaTeX thành công thức học thuật -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        /* Thiết lập giao diện cơ bản */
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; color: #333; line-height: 1.6; background-color: #f9fbfc; }
+        h1, h2, h3 { color: #0056b3; }
+        a { text-decoration: none; }
+        
+        /* Header */
+        header { background: #0056b3; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .logo { font-size: 24px; font-weight: bold; text-transform: uppercase; }
+        .contact-header { font-size: 15px; font-weight: bold; }
+
+        /* Container căn giữa */
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+
+        /* Hero Section */
+        .hero { text-align: center; background: white; padding: 50px 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 40px; border-top: 5px solid #ff9800; }
+        .btn { display: inline-block; background: #ff9800; color: white; padding: 12px 25px; border-radius: 6px; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        .btn:hover { background: #e68a00; }
+
+        /* Lưới hiển thị Giáo viên & Học phí */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; border-bottom: 4px solid #0056b3; }
+        .card h3 { margin-top: 0; }
+        .price-tag { font-size: 26px; color: #d32f2f; font-weight: bold; margin: 15px 0; }
+
+        /* Bảng Lịch học */
+        .table-responsive { overflow-x: auto; margin-bottom: 40px; }
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        th, td { padding: 15px; border: 1px solid #eee; text-align: left; }
+        th { background: #0056b3; color: white; }
+        tr:nth-child(even) { background-color: #f8faff; }
+        .row-group { font-weight: bold; background: #e3f2fd; color: #0056b3; text-align: center; }
+
+        /* Form Đăng ký */
+        .form-container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .form-group { display: flex; flex-direction: column; gap: 15px; }
+        input, select, button { padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; width: 100%; }
+        button { background: #0056b3; color: white; font-weight: bold; cursor: pointer; border: none; transition: 0.3s; }
+        button:hover { background: #004494; }
+
+        /* Footer */
+        footer { background: #1a252f; color: #ecf0f1; text-align: center; padding: 30px 20px; margin-top: 40px; line-height: 1.8; }
+        footer span { color: #ff9800; font-weight: bold; }
+
+        /* Nút Gọi & Zalo nổi (FAB) */
+        .fab-left, .fab-right { position: fixed; bottom: 20px; z-index: 1000; }
+        .fab-left { left: 20px; }
+        .fab-right { right: 20px; }
+        .fab-btn { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 50px; color: white; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .bg-green { background: #4caf50; }
+        .bg-blue { background: #0088ff; }
+
+        /* Dialog Box Styling (Replacing alert) */
+        .dialog-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .dialog-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .dialog-box h3 {
+            margin-top: 0;
+            color: #4caf50;
+        }
+        .dialog-btn {
+            margin-top: 20px;
+            background: #0056b3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .dialog-btn:hover {
+            background: #004494;
+        }
+
+        /* Reponsive cho Mobile */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 10px; text-align: center; }
+            .form-container { grid-template-columns: 1fr; }
+            .fab-left, .fab-right { bottom: 10px; }
+            .fab-left { left: 10px; }
+            .fab-right { right: 10px; }
+            .fab-btn { padding: 10px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">DẠY HỌC NAM PHƯƠNG</div>
+        <div class="contact-header">
+            📞 Tư vấn: <a href="tel:0919993075" style="color: white;">091 999 3075</a> | <a href="tel:0919990375" style="color: white;">091 999 0375</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Khơi Dậy Đam Mê – Tự Tin Chinh Phục Kiến Thức</h1>
+            <p>Chuyên bồi dưỡng Toán, Tiếng Anh và Khoa Học Tự Nhiên (KHTN) từ Lớp 6 đến Lớp 12.<br>
+            Bám sát các bộ sách giáo khoa hiện hành: <strong>Global Success, Kết nối tri thức, Cánh Diều</strong>.</p>
+            <a href="#dang-ky" class="btn">XEM LỊCH HỌC & ĐĂNG KÝ</a>
+        </section>
+
+        <!-- Đội ngũ Giáo viên -->
+        <h2 style="text-align: center;">Đội Ngũ Giáo Viên Chuyên Môn</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Thầy Nguyễn Chấn Nam</h3>
+                <p>Cử Nhân Ngôn Ngữ Anh</p>
+                <p><strong>Quản lý Môn Tiếng Anh</strong></p>
+            </div>
+            <div class="card">
+                <h3>Cô Nguyễn Thị Thu Phương</h3>
+                <p>Cử Nhân Sư Phạm Vật Lý</p>
+                <p><strong>Quản lý Môn KHTN / Vật Lý</strong></p>
+            </div>
+            <div class="card">
+                <h3>Cô Nguyễn Thị Hằng</h3>
+                <p>Cử Nhân Sư Phạm Toán</p>
+                <p><strong>Quản lý Môn Toán</strong></p>
+            </div>
+        </div>
+
+        <!-- Học Phí -->
+        <h2 style="text-align: center;">Bảng Học Phí Minh Bạch</h2>
+        <div class="grid-3" style="justify-content: center;">
+            <div class="card">
+                <h3>Khối THCS (Lớp 6, Lớp 7)</h3>
+                <div class="price-tag">300.000 VNĐ</div>
+                <p>/ 1 môn / 1 tháng</p>
+            </div>
+            <div class="card">
+                <h3>Khối THCS & THPT (Lớp 8 đến 12)</h3>
+                <div class="price-tag">350.000 VNĐ</div>
+                <p>/ 1 môn / 1 tháng</p>
+            </div>
+        </div>
+
+        <!-- Lịch học chi tiết -->
+        <h2 style="text-align: center;">Lịch Học Chi Tiết Các Khối Lớp</h2>
+        <div class="table-responsive">
+            <table>
+                <tr>
+                    <th style="width: 15%">Khối Lớp</th>
+                    <th style="width: 20%">Môn Học</th>
+                    <th style="width: 45%">Thời Gian Học</th>
+                    <th style="width: 20%">Ngày Bắt Đầu</th>
+                </tr>
+                
+                <tr><td colspan="4" class="row-group">LỚP 6</td></tr>
+                <tr><td>Lớp 6</td><td>Toán</td><td>T4 & T7 (17:00 - 19:00)</td><td>24/06</td></tr>
+                <tr><td>Lớp 6</td><td>Tiếng Anh</td><td>T2 & T6 (17:00 - 19:00)</td><td>22/06</td></tr>
+                <tr><td>Lớp 6</td><td>KHTN</td><td>Chủ Nhật (09:00 - 11:00)</td><td>Khai giảng 05/09</td></tr>
+
+                <tr><td colspan="4" class="row-group">LỚP 7</td></tr>
+                <tr><td>Lớp 7</td><td>Toán</td><td>T2 & T6 (17:00 - 19:00)</td><td>22/06</td></tr>
+                <tr><td>Lớp 7</td><td>Tiếng Anh</td><td>T3 & T5 (17:00 - 18:30)</td><td>23/06</td></tr>
+                <tr><td>Lớp 7</td><td>KHTN</td><td>Chủ Nhật (09:00 - 11:00)</td><td>Khai giảng 05/09</td></tr>
+
+                <tr><td colspan="4" class="row-group">LỚP 8</td></tr>
+                <tr><td>Lớp 8</td><td>Toán</td><td>T3 & T5 (17:00 - 19:00)</td><td>23/06</td></tr>
+                <tr><td>Lớp 8</td><td>Tiếng Anh</td><td>T4 & T7 (17:00 - 19:00)</td><td>24/06</td></tr>
+                <tr><td>Lớp 8</td><td>KHTN</td><td>Chủ Nhật (09:00 - 11:00)</td><td>Khai giảng 05/09</td></tr>
+
+                <tr><td colspan="4" class="row-group">LỚP 9</td></tr>
+                <tr><td>Lớp 9</td><td>Toán</td><td>T3 & T5 (18:30 - 20:30)</td><td>23/06</td></tr>
+                <tr><td>Lớp 9</td><td>Tiếng Anh</td><td>Sáng T6 (09:00 - 11:00) & Chiều CN (17:00 - 19:00)</td><td>26/06</td></tr>
+                <tr><td>Lớp 9</td><td>KHTN</td><td>Chủ Nhật (09:00 - 11:00)</td><td>Khai giảng 05/09</td></tr>
+
+                <tr><td colspan="4" class="row-group">LỚP 10</td></tr>
+                <tr><td>Lớp 10</td><td>Toán</td><td>T2 & T6 (19:00 - 21:00)</td><td>Liên hệ tư vấn</td></tr>
+                <tr><td>Lớp 10</td><td>Tiếng Anh</td><td>T4 (19:00 - 21:00) & Chủ Nhật (15:00 - 17:00)</td><td>Liên hệ tư vấn</td></tr>
+
+                <tr><td colspan="4" class="row-group">LỚP 11</td></tr>
+                <tr><td>Lớp 11</td><td>Toán</td><td>T2 & T6 (19:00 - 21:00)</td><td>22/06</td></tr>
+                <tr><td>Lớp 11</td><td>Tiếng Anh</td><td>T7 (19:00 - 21:00) & Chủ Nhật (15:00 - 17:00)</td><td>27/06</td></tr>
+
+                <tr><td colspan="4" class="row-group">LỚP 12</td></tr>
+                <tr><td>Lớp 12</td><td>Toán</td><td>T4 & T7 (19:00 - 21:00)</td><td>24/06</td></tr>
+                <tr><td>Lớp 12</td><td>Tiếng Anh</td><td>T3 & T5 (19:00 - 21:00)</td><td>23/06</td></tr>
+            </table>
+        </div>
+
+        <!-- Section Đăng ký học -->
+        <h2 id="dang-ky" style="text-align: center; margin-top: 50px;">Đăng Ký Tư Vấn & Ghi Danh</h2>
+        <div class="form-container">
+            <div>
+                <h3 style="margin-top: 0;">Liên Hệ Trực Tiếp Qua Zalo/Điện thoại</h3>
+                <p>Quý phụ huynh cần tư vấn chọn lớp và lộ trình học phù hợp cho con? Hãy gọi ngay cho ban chuyên môn của chúng tôi:</p>
+                <p>👨‍🏫 <strong>Mr. Nam (Tiếng Anh):</strong> <a href="tel:0919993075" style="color:#d32f2f; font-weight:bold; font-size: 18px;">091 999 3075</a></p>
+                <p>👩‍🏫 <strong>Mrs. Phương (KHTN/Toán):</strong> <a href="tel:0919990375" style="color:#d32f2f; font-weight:bold; font-size: 18px;">091 999 0375</a></p>
+                <p><em>(Hotline hỗ trợ tư vấn và ghi danh 24/7)</em></p>
+            </div>
+            <div class="form-group">
+                <input type="text" placeholder="Họ và tên Phụ huynh / Học sinh" required>
+                <input type="tel" placeholder="Số điện thoại liên hệ" required>
+                <select required>
+                    <option value="" disabled selected>-- Chọn Môn Học --</option>
+                    <option value="toan">Môn Toán</option>
+                    <option value="anh">Môn Tiếng Anh</option>
+                    <option value="khtn">Môn Khoa Học Tự Nhiên</option>
+                </select>
+                <select required>
+                    <option value="" disabled selected>-- Chọn Lớp --</option>
+                    <option value="6">Lớp 6</option><option value="7">Lớp 7</option>
+                    <option value="8">Lớp 8</option><option value="9">Lớp 9</option>
+                    <option value="10">Lớp 10</option><option value="11">Lớp 11</option>
+                    <option value="12">Lớp 12</option>
+                </select>
+                <button type="button" onclick="showDialog()">GỬI THÔNG TIN ĐĂNG KÝ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nút Nổi Kêu Gọi Hành Động (Floating Action Buttons) -->
+    <div class="fab-left">
+        <a href="tel:0919993075" class="fab-btn bg-green">📞 Gọi Thầy Nam</a>
+    </div>
+    <div class="fab-right">
+        <a href="https://zalo.me/0919990375" target="_blank" class="fab-btn bg-blue">💬 Zalo Cô Phương</a>
+    </div>
+
+    <!-- Footer Pháp lý & Niềm tin -->
+    <footer>
+        <p style="font-size: 18px; margin-bottom: 5px;"><strong>HỘ KINH DOANH DẠY HỌC NAM PHƯƠNG</strong></p>
+        <p style="margin-top: 0; color: #bdc3c7;">Mã số thuế: <strong>8674076987-001</strong></p>
+        <p style="margin-bottom: 10px;">📍 Địa chỉ: <strong>B11-11, đường số 14, khu dân cư Trần Anh, ấp Mới 2, xã Mỹ Hạnh, tỉnh Tây Ninh</strong></p>
+        <p>Hỗ trợ chuyên môn: <span>091 999 3075</span> (Mr. Nam) - <span>091 999 0375</span> (Mrs. Phương)</p>
+        <p style="font-size: 13px; margin-top: 20px; border-top: 1px solid #34495e; padding-top: 15px;">© 2026 Dạy Học Nam Phương. Chắp cánh tri thức tương lai.</p>
+    </footer>
+
+    <!-- Custom Dialog Box -->
+    <div id="customDialog" class="dialog-overlay">
+        <div class="dialog-box">
+            <h3>Đăng Ký Thành Công!</h3>
+            <p>Cảm ơn Quý phụ huynh! Hệ thống đã ghi nhận thông tin, trung tâm sẽ liên hệ lại trong thời gian sớm nhất.</p>
+            <button class="dialog-btn" onclick="closeDialog()">Đóng</button>
+        </div>
+    </div>
+
+    <script>
+        function showDialog() {
+            document.getElementById('customDialog').style.display = 'flex';
+        }
+        function closeDialog() {
+            document.getElementById('customDialog').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
